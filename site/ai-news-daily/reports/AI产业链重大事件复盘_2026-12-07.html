@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI行业早报 · 2026-12-07</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#1a1d21;
+    --ink-2:#4a5158;
+    --ink-3:#7c848c;
+    --line:#e3e6ea;
+    --up:#d92b2b;
+    --up-bg:#fdf0f0;
+    --blue:#1a5fd0;
+    --blue-bg:#eef4fe;
+    --green:#0f7a4d;
+    --green-bg:#edf7f1;
+    --amber:#a8631a;
+    --amber-bg:#fdf5e9;
+    --violet:#6b3fc7;
+    --violet-bg:#f2eefc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.7;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px;}
+  header.top{
+    background:linear-gradient(135deg,#111827 0%,#1f2937 55%,#2b3445 100%);
+    color:#fff;border-radius:18px;padding:34px 36px 30px;margin-bottom:26px;
+    box-shadow:0 10px 30px rgba(15,23,42,.18);
+  }
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8fa3bd;margin:0 0 12px;}
+  header.top h1{margin:0 0 14px;font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.01em;}
+  header.top .sub{color:#b8c4d4;font-size:14.5px;margin:0;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#dbe4ef;
+    padding:5px 12px;border-radius:999px;font-size:12.5px;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .stat .n{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
+  .stat .l{font-size:12.5px;color:var(--ink-3);margin-top:2px;}
+  .stat.hl .n{color:var(--up);}
+  .section-head{display:flex;align-items:center;gap:12px;margin:38px 0 16px;}
+  .section-head .bar{width:4px;height:22px;border-radius:2px;background:var(--ink);}
+  .section-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;}
+  .section-head .cnt{font-size:12.5px;color:var(--ink-3);margin-left:auto;
+    background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:999px;}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin-bottom:14px;transition:box-shadow .18s ease;}
+  .item:hover{box-shadow:0 6px 20px rgba(15,23,42,.07);}
+  .item .hd{display:flex;gap:12px;align-items:flex-start;}
+  .num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#111827;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:1px;}
+  .item h3{margin:0;font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 12px;}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:6px;font-weight:600;white-space:nowrap;}
+  .t-up{background:var(--up-bg);color:var(--up);}
+  .t-blue{background:var(--blue-bg);color:var(--blue);}
+  .t-green{background:var(--green-bg);color:var(--green);}
+  .t-amber{background:var(--amber-bg);color:var(--amber);}
+  .t-violet{background:var(--violet-bg);color:var(--violet);}
+  .facts{margin:0 0 12px;padding:0;list-style:none;}
+  .facts li{position:relative;padding-left:16px;margin-bottom:6px;font-size:14.5px;color:var(--ink-2);}
+  .facts li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;
+    border-radius:50%;background:#c2cad4;}
+  .facts strong{color:var(--ink);font-weight:600;}
+  .impact{background:#fafbfc;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:11px 14px;font-size:14px;color:var(--ink-2);}
+  .impact b{color:var(--blue);font-weight:700;}
+  .src{margin-top:11px;font-size:12.5px;color:var(--ink-3);}
+  .src b{color:var(--ink-3);font-weight:600;}
+  .extra{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;}
+  .extra ul{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);}
+  .extra li{margin-bottom:8px;}
+  .extra li b{color:var(--ink);}
+  footer{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;}
+  footer h4{margin:0 0 10px;font-size:14px;font-weight:700;}
+  footer ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:13.5px;}
+  footer li{margin-bottom:5px;}
+  .disc{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.65;}
+  .disc b{color:var(--ink-2);}
+  @media (max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    header.top{padding:26px 22px;}.wrap{padding:24px 14px 60px;}
+    header.top h1{font-size:23px;}
+  }
+</style>
+<link rel="stylesheet" href="../navigation.css">
+</head>
+<body>
+<div class="wrap">
+<a class="return-link" href="../index.html">← 返回 AI 新闻日报</a>
+
+<header class="top">
+  <p class="kicker">AI Industry Daily Recap · Sell-Side Research</p>
+  <h1>AI行业早报</h1>
+  <p class="sub">2026年12月7日（北京时间）</p>
+  <div class="meta-row">
+    <span class="chip">16 条重大事件</span>
+    <span class="chip">上游 6 · 中游 5 · 下游 5</span>
+    <span class="chip">中英文全球信源交叉验证</span>
+    <span class="chip">已剔除传闻类自媒体线索</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat hl"><div class="n">20,000 卡</div><div class="l">摩尔线程 MTT S5000 单体智算集群单笔交付纪录，已全部上架点亮</div></div>
+  <div class="stat"><div class="n">2,850 亿</div><div class="l">中国电信 Xing4.1-Preview 总参数，8,192 张昇腾 910C 完成全流程国产预训练</div></div>
+  <div class="stat hl"><div class="n">24 万</div><div class="l">DeepMind 用 Gemini 4 生成的 Lean 形式化文件数（覆盖近 2.8 万篇论文）</div></div>
+  <div class="stat"><div class="n">2.5 GW</div><div class="l">SpaceX Colossus 2 约 30 天内 IT 电力容量目标（当前 1,246MW 居全球首位）</div></div>
+</div>
+
+<!-- ============ 上游 ============ -->
+<div class="section-head"><div class="bar"></div><h2>上游 · 芯片 / 算力 / 光互联 / 云算力 / 大额订单</h2><span class="cnt">6 条</span></div>
+
+<div class="item">
+  <div class="hd"><div class="num">1</div><h3>摩尔线程 MTT S5000 首次实现单体 2 万卡交付并全部点亮，限售股解禁次日到来</h3></div>
+  <div class="tags"><span class="tag t-up">大额订单</span><span class="tag t-blue">国产算力</span><span class="tag t-green">产能扩张</span></div>
+  <ul class="facts">
+    <li>12-06 晚间公司自愿性公告：全功能 GPU 产品 MTT S5000 首次在<strong>单体智算集群</strong>层面实现 <strong>2 万卡</strong>批量交付；项目由终端客户主导建设，经 OEM 与经销渠道下单，累计对应 2 万卡已全部交付，集群已全部上架并成功点亮。</li>
+    <li>集群主要用于大模型训练并支持推理。公司披露已部署万卡级集群浮点算力达 <strong>10 Exa-Flops</strong>，Dense 训练 MFU <strong>60%</strong>、MoE <strong>40%</strong>，训练线性扩展效率 <strong>95%</strong>，有效训练时长占比 <strong>90%</strong>；已完成 <strong>2,360 亿</strong>参数科学基础模型训练，万亿参数模型在训。</li>
+    <li>此前多个万卡级集群已落地北京、杭州、无锡；京东云 9 月宣布以其全功能 GPU 为底座，拟建<strong>十万卡</strong>集群。截至 2026-09 末存货与预付款合计 <strong>59.61 亿元</strong>，为前三季度营收的 1.81 倍。</li>
+    <li>12-07 公司迎上市满一年限售股解禁：<strong>47 名股东</strong>合计 <strong>1.86 亿股</strong>、占总股本 <strong>39.55%</strong>，按 12-04 收盘价计约 <strong>506.72 亿元</strong>；公司称多家国资机构股东明确表示继续持有。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>「交付 + 点亮」是工程化能力的凭证，不是样机背书——单笔 2 万卡能上架运行，说明国产 GPU 的供应链备货、集群调度与运维体系已经跑通。三点推论：① 国产训练算力的瓶颈正从"有没有卡"转向"良率与交付周期能否匹配爆发式需求"；② 单笔订单集中度极高，且公司主动提示"未来新增订单存在不确定性"，收入确认节奏与解禁时点重叠，短期股价与基本面脱钩风险上升；③ 真正的前瞻指标是 MFU 与线性扩展效率能否在 5 万卡以上维持，这决定国产算力的单位 Token 成本能否进入大厂集中采购的比价表。跟踪京东云十万卡项目的招标口径与交付分期。</div>
+  <div class="src">来源：摩尔线程公告 / 上海证券报 / 证券时报 / 经济参考报 / 中国基金报（2026-12-06）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">2</div><h3>中国电信披露 Xing4.1-Preview 训练全流程：2,850 亿参数由 8,192 张昇腾 910C 从零预训练</h3></div>
+  <div class="tags"><span class="tag t-green">技术革新</span><span class="tag t-blue">国产算力</span><span class="tag t-up">开源上新</span></div>
+  <ul class="facts">
+    <li>12-06 媒体披露星辰技术报告细节：Xing4.1-Preview 采用稀疏 MoE，<strong>2,850 亿总参数 / 170 亿激活</strong>，原生 <strong>100 万</strong> Token 上下文，Apache 2.0 开源，基于 <strong>8,192 张昇腾 910C</strong> 与昇思 MindSpore 完成预训练（模型 12-04 正式发布、11 月下旬开源）。</li>
+    <li>韶关智算中心由 <strong>30 套</strong>昇腾 910C 超节点组成 <strong>11,520 张卡</strong>的万卡集群；每套含 12 个液冷计算柜与 4 个灵衢总线柜，<strong>384 张卡</strong>经 <strong>2,688 根光纤</strong>高速互联。</li>
+    <li>架构按芯片特性反向设计：HSDP 混合分片并行把高频通信留在 384 卡超节点内，2,850 亿参数／千卡／256K 上下文实验中端到端训练提速约 <strong>14%</strong>；同等参数预算下放弃 60 层方案，选择 <strong>45 层「矮胖」</strong>结构以发挥矩阵计算能力。</li>
+    <li>训练引入 DeepSeek 提出的 mHC（流形约束超连接）改善超大规模稳定性，原论文口径的额外训练开销为 <strong>6.7%</strong>。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>这是"参数规模由硬件特性倒算"的第一个公开样本——285B 既非 295B 也非 275B，而是超节点显存、带宽、通信开销与负载均衡的最优解。三层含义：① 国产芯片已能承担从零预训练，不再只是推理替代，国产替代从政策驱动转向经济模型驱动；② 模型架构将越来越多为特定芯片定制，"一套权重跨平台"的时代结束，迁移成本成为采购决策里的隐性项；③ 当前国产算力的性价比变量主要不在制程，而在软件栈（算子库、通信库）与架构协同能力。跟踪点是这套方法论能否复制到非运营商体系，以及万亿参数训练的实际线性扩展数据。</div>
+  <div class="src">来源：经济日报 / 中国经济网 / 腾讯新闻 / 中国电信星辰大模型技术报告（2026-12-06 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">3</div><h3>英伟达首次给出 CPO 大规模实测数据：Lambda 1 万卡集群延迟降 10%、光引擎温度低 15℃</h3></div>
+  <div class="tags"><span class="tag t-green">光互联·CPO</span><span class="tag t-blue">算力基建</span><span class="tag t-violet">能效竞争</span></div>
+  <ul class="facts">
+    <li>GTC 2026 华盛顿大会，英伟达网络业务高级副总裁 Gilad Shainer 披露：光网络消耗的电力已接近计算总功耗的 <strong>10%</strong>，随 AI 工厂扩张成为能效瓶颈。</li>
+    <li>AI 云厂商 Lambda 为首批大规模部署 CPO 的 AI 工厂之一，园区部署超 <strong>1 万颗</strong> Blackwell Ultra GPU，同时运行可插拔光模块与 CPO 两套方案形成直接对照。扩展至完整 <strong>16 机架 Pod</strong> 后，CPO 使网络延迟降低 <strong>10%</strong>，CPO 光学系统运行温度比可插拔模块低 <strong>15℃</strong>，吞吐量与误码率保持稳定。</li>
+    <li>经济性口径：每将一台交换机转换为 CPO，三年内约创造 <strong>10 万美元</strong>价值，逻辑是省下的电力可部署更多 GPU。</li>
+    <li>技术路径：把光学引擎与交换芯片集成在同一封装内，缩短高速电信号传输路径，降低功耗与散热压力。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>CPO 从"技术展示"进入"可计价"阶段——延迟与温度都是能写进 SLA 的指标，10 万美元／台／三年则给了客户一个可自行核算的 ROI，这比任何路线图都更能推动招标参数改写。传导是分层的：短期利好光引擎、外置光源（ELS）、光纤连接单元与光模块测试设备，对传统可插拔 800G／1.6T 的中期份额预期形成压制；中期看交换机价值量从"端口数"转向"每瓦有效带宽"，电源与散热环节的 BOM 占比同步上移。需要盯的是工程风险而非技术路线：光引擎不可热插拔带来的可维护性成本，以及 2027 年 102.4T 交换平台的 CPO 渗透比例是否真能过半。</div>
+  <div class="src">来源：腾讯新闻 / 英伟达 GTC 2026 华盛顿（2026-12-06）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">4</div><h3>Colossus 2 的 IT 电力 30 天内翻倍至 2.5GW，马斯克称大集群租金涨、小集群租金跌</h3></div>
+  <div class="tags"><span class="tag t-blue">算力基建</span><span class="tag t-amber">电力约束</span><span class="tag t-violet">定价策略</span></div>
+  <ul class="facts">
+    <li>马斯克 12-07 表示，SpaceX 的 Colossus 2 数据中心 IT 电力容量将在约 <strong>30 天</strong>内翻倍至约 <strong>2.5GW</strong>；该中心当前为 <strong>1,246MW</strong>，居全球 AI 数据中心首位，已接入田纳西河谷管理局电网并获近 <strong>1GW</strong> 新增电力。</li>
+    <li>公司每月新增约 <strong>0.5GW</strong> 算力，马斯克称当前瓶颈已不在芯片，而在发电端。</li>
+    <li>租金出现结构性分化：搭载高质量网络的大规模 GPU 集群租金<strong>大幅上涨</strong>；规模约 <strong>5,000 卡以下</strong>、对网络时延要求不高的小集群租金则<strong>下降</strong>。</li>
+    <li>SpaceX 自身急需租用 AI 算力支撑 Grok 推理，同时把 Colossus 2 所有未对外出租的资源全部投入训练，并公开征集闲置算力资源。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>租金分化是算力从"同质商品"分裂为"两个市场"的直接证据：定价锚从 FLOPS 转向互联质量与并网确定性，5,000 卡以下散租供给过剩、价格下行，具备十万卡级无损网络的集群成为稀缺资产。对 neocloud 是坏消息——靠转租中小集群赚差价的套利空间正在收窄，而"电力 + 网络 + 并网许可"三件套的重资产玩家议价力上升。第二条隐性信号是训练与推理在同一园区内争抢资源：Grok 自用流量正在挤出对外供给，2027 年上半年推理算力紧张可能先于训练出现。跟踪指标应是北美并网排队时长与 PPA 签约电价，而非 GPU 出货量。</div>
+  <div class="src">来源：证券时报 / 腾讯新闻 / 财联社（2026-12-06 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">5</div><h3>特斯拉与英特尔磋商 AI 芯片代工，Terafab 自建厂进度成为应急变量</h3></div>
+  <div class="tags"><span class="tag t-blue">芯片自研</span><span class="tag t-amber">先进制程</span><span class="tag t-up">供应链瓶颈</span></div>
+  <ul class="facts">
+    <li>12-06 报道，特斯拉已与英特尔就由后者代工其 AI 芯片进行磋商，作为 Terafab 芯片超级工厂无法满足马斯克激进时间表时的<strong>应急方案</strong>。</li>
+    <li>Terafab 为 SpaceX 与特斯拉合资项目，目标 <strong>2027 年年中</strong>实现试生产；奥斯汀厂区计划 2027 年上半年设备调试、2027 年 6 月产出首颗测试芯片，建成后建筑面积约 <strong>929 万平方米</strong>。</li>
+    <li>行业惯例：一座先进晶圆厂从动工到量产通常需 <strong>3—5 年</strong>，与"明年年中试生产"的时间表存在结构性冲突。</li>
+    <li>同期披露：AI5 芯片算力约为两块 AI4 的 <strong>5 倍</strong>，预计 2027Q2 量产，并将<strong>优先供给人形机器人</strong>而非汽车。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>这是"垂直整合叙事"第一次被工程周期校正：自建厂无法压缩物理时间，外协（英特尔 18A／14A）从选项变成必要冗余。对英特尔而言是稀缺的先进节点外部订单验证，对台积电则是客户分散化的边际信号。更值得跟踪的是芯片优先级——AI5 先给机器人而非汽车，说明 Optimus 的单机算力需求已被内部认定为高于 FSD，2027 年汽车与机器人将在同一片晶圆产能上直接竞争。这也意味着特斯拉的 capex 将同时承担"建厂 + 外协 + 双产品线流片"三重支出。</div>
+  <div class="src">来源：证券时报 / 工商时报 / 盖世汽车 / 新浪财经（2026-12-06 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">6</div><h3>异构算力三线并进：AWS 把推理拆成两颗芯片、英伟达联手 Cerebras、OpenAI 与 Meta 洽谈 300MW 自研 ASIC</h3></div>
+  <div class="tags"><span class="tag t-blue">定制硅</span><span class="tag t-violet">资本开支</span><span class="tag t-up">生态开放</span></div>
+  <ul class="facts">
+    <li>AWS 在 re:Invent 2026 发布 <strong>Trainium3SR</strong>：预填充跑 Trainium3（HBM3E、<strong>4.9TB/s</strong> 带宽、<strong>144GB</strong> 容量），解码交给 SRAM 芯片以提升生成速度，万亿参数模型 Ergo 生成速度最高达 <strong>2,200 tokens/s</strong>。</li>
+    <li><strong>Trainium4</strong> 指标由原定 6 倍算力／4 倍带宽上调至 <strong>10 倍算力／5 倍带宽／2 倍容量</strong>，2027 下半年上市。CEO Jassy 称外部需求强劲，计划自 <strong>2027 年下半年</strong>起对外销售芯片，首次与谷歌 TPU 正面竞争；谷歌今年已把第八代 TPU 拆为训练版 8t 与推理版 8i，并追加 8tx、8i MAX。</li>
+    <li>英伟达 12-01 在华盛顿宣布与 <strong>Cerebras</strong> 达成多年战略合作，把 GPU 与晶圆级 SRAM 芯片纳入同一套推理集群。</li>
+    <li>OpenAI 与 Meta 正洽谈分别为 <strong>300MW</strong> 自研 ASIC 与 <strong>375MW</strong> 谷歌 TPU 的算力项目；OpenAI 自研芯片项目面临的潜在融资利率达<strong>十几个百分点</strong>。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>推理负载被拆成"预填充（算力密集）／解码（带宽与延迟密集）"两类，芯片按负载重新设计，通用 GPU 的单一性价比叙事被打破。三条线指向同一结论：2027 年的竞争不是"谁替代英伟达"，而是"谁能在同一集群里把 HBM 与 SRAM 混着用"——这同时抬高了互联标准（NVLink／UALink／灵衢）的话语权。对卖方模型最实际的影响是 capex 科目将从"GPU 采购"分化为"GPU + ASIC + 自研流片 + 融资成本"四行；其中自研 ASIC 十几个百分点的融资利率，会显著改变其与租用 GPU 的 TCO 比较，这是 2027 年最容易被低估的一条成本线。</div>
+  <div class="src">来源：首尔经济日报 / 腾讯新闻 / AWS re:Invent 2026 / 彭博社（2026-12-01 至 12-07）</div>
+</div>
+
+<!-- ============ 中游 ============ -->
+<div class="section-head"><div class="bar"></div><h2>中游 · 大模型发布 / 开源上新 / 推理与定价</h2><span class="cnt">5 条</span></div>
+
+<div class="item">
+  <div class="hd"><div class="num">7</div><h3>DeepMind 开源 formal-papers：2.8 万篇论文转成 24 万份 Lean 文件，1,109 篇标注「不匹配」</h3></div>
+  <div class="tags"><span class="tag t-up">开源上新</span><span class="tag t-green">技术革新</span><span class="tag t-blue">形式化验证</span></div>
+  <ul class="facts">
+    <li>12-06，DeepMind 在 GitHub 上传 <strong>42 个</strong>仓库，用 Gemini 4 把近 <strong>2.8 万篇</strong>数学与计算机科学论文逐条译为可机器检查的 Lean 4 代码，累计约 <strong>24 万份</strong> Lean 文件，规模约为 OpenAI 此前同类工作的 <strong>40 倍</strong>。</li>
+    <li>按年份建库：2026 年 <strong>5,483 篇</strong>、2025 年 4,837 篇、2024 年 4,617 篇，最早追溯至公元前 300 年欧几里得《几何原本》；1500 年前与 16—18 世纪仓库目前多为空壳。</li>
+    <li>元数据标注 <strong>agent-reviewed</strong>（智能体审查）与 <strong>not-contacted</strong>（未联系原作者）；<strong>1,109 篇</strong>的形式化记录出现"被证伪的关键结论"标识，官方明确该标注<strong>不等于</strong>原论文出错，问题多为论文省略的隐含条件。</li>
+    <li>沉淀共享数学库 <strong>PaperLib</strong> 供人与 AI 复用；对验证不通过的定理，AI 会尝试构造反例并给出修正。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>这是 AI 第一次把"存量文献"变成"可机器验证的公共基础设施"，价值不在挑错，而在把数学知识从 PDF 迁移到可执行代码——这直接降低了后续模型做数学推理的训练与评测成本，也让形式化验证从论文附属品变成产品能力（智能合约、芯片逻辑验证、金融模型审计）。风险是对称的：当"AI 标注不匹配"成为公共记录，学术声誉的部分判定权转移给了未公开的模型与流程；而 1,109 这个数字极易被误读为"证伪 1,109 篇"，这本身是新的信息治理问题。跟踪 PaperLib 的第三方复用率，以及是否有期刊开始接受形式化附件作为投稿材料。</div>
+  <div class="src">来源：GitHub（google-deepmind）/ 同花顺财经 / 新智元（2026-12-06）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">8</div><h3>MiniMax M4 技术复盘：3T 级开源旗舰把 KV 缓存下放 SSD，创始人自评「内部只打 50 分」</h3></div>
+  <div class="tags"><span class="tag t-green">技术革新</span><span class="tag t-blue">模型迭代</span><span class="tag t-violet">效率竞争</span></div>
+  <ul class="facts">
+    <li>12-06 上海伙伴日，MiniMax 披露 M4 技术路径：总参数 <strong>2.74 万亿</strong>、激活 <strong>660 亿</strong>；自研稀疏注意力 <strong>MSA2</strong> 压缩长文计算量，MFlashKV 与 MInfer 协同设计推理系统，并把普通 <strong>SSD</strong> 引入 KV 缓存层级以降低对 HBM 的依赖；输出速度 <strong>120+ tokens/s</strong>。</li>
+    <li>为绕开国内高端显存紧缺，M4 只计算约<strong>千分之二</strong>的关键数据，强化学习效率两个月提升 <strong>5 倍</strong>；创始人闫俊杰称公司过去一年自建约 <strong>80%</strong> 基础设施，并将 M4 完成约 <strong>9 小时</strong>的整书生成、程序短片、3D 建模等长链路任务作为能力例证。</li>
+    <li>Artificial Analysis 12-05 独立评测：M4 智能指数 <strong>47 分</strong>，与 Kimi K3.1 Pro 并列国产最高；按其 API 费率估算单题成本 <strong>1.74 美元</strong>，不到 Kimi（3.68 美元）的一半。</li>
+    <li>边界同样明确：权重尚未发布，官方承诺数周内开放；小 Bug 修复仍需十几分钟，长链路任务的收敛速度仍是工程问题。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>M4 的真实信号不是榜单分数，而是"用 SSD 换 HBM"这条工程绕行——在显存受限的硬约束下，把 KV 缓存下沉到 SSD 会把瓶颈从 HBM 容量转移到存储 IOPS 与调度效率，进而改变推理服务器的 BOM（更多 NVMe、更少 HBM）与单位 Token 成本曲线。若该路线被规模化验证，国产推理集群将走上与海外不同的分叉：海外拼 HBM 带宽，国内拼存储层次与调度。需要警惕的是"自评 50 分"与"国产第一"同时成立，说明第三方榜单已不足以分辨代际差，2027 年应改看真实调用份额与单任务完成成本。</div>
+  <div class="src">来源：腾讯新闻 / 财联社 / IT之家 / Artificial Analysis（2026-12-05 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">9</div><h3>微软亚洲研究院开源 Agent 框架 Freehand：一个 bash 工具加 200 词说明，得分超官方框架 5.1%、成本降 49%</h3></div>
+  <div class="tags"><span class="tag t-up">开源上新</span><span class="tag t-blue">Agent 框架</span><span class="tag t-green">效率竞争</span></div>
+  <ul class="facts">
+    <li>MSRA 联合西安交大、浙江大学、复旦大学开源 Agent Harness「<strong>Freehand</strong>」，去掉冗长系统提示与专用工具集，仅保留约 <strong>200 词</strong>说明、<strong>1 个 bash 工具</strong>与可编辑的本地记忆。</li>
+    <li>在 <strong>5 大领域</strong>、<strong>3 款</strong>前沿模型评测中，平均得分超过 Codex、Claude Code、Gemini CLI 三家官方 harness <strong>5.1%</strong>，单任务成本降低 <strong>49%</strong>。</li>
+    <li>以 <strong>MIT</strong> 协议开源，可在不重新分发模型权重的前提下叠加于未改动的基座检查点，实现"消融"式改造。</li>
+    <li>同期另一条同源信号：多款开源工具把 Agent 能力推向"车队管理"（Orca 15.8 万星）与"生成式 UI 标准"（openui 18.2k 星），脚手架层的竞争从功能堆叠转向精简与复用。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>5.1 个百分点的分数差叠加 49% 的成本差，说明当前大量"框架价值"其实来自提示词冗余而非真实能力——模型越强，脚手架越应该做减法。对商业化的直接影响是 Agent 产品的毛利结构：工具调用链越短，token 消耗与失败重试越少，按结果计费（RaaS）才真正具备可行性，否则毛利会被重试成本吃掉。跟踪点是两家官方 harness 是否在下一版跟进精简，以及企业采购是否开始把"每任务成本"写进招标文件——一旦写入，脚手架层将快速商品化。</div>
+  <div class="src">来源：微软亚洲研究院 / GitHub / 量子位 / 机器之心（2026-12-06 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">10</div><h3>Gemini 4 Neon 上线两周抢走 Claude 14 个百分点编程调用，套餐额度成为换模型的直接理由</h3></div>
+  <div class="tags"><span class="tag t-violet">定价策略</span><span class="tag t-blue">模型迭代</span><span class="tag t-green">生态开放</span></div>
+  <ul class="facts">
+    <li>多模型编程工具 T3 Code 统计：Gemini 4 Neon 上线两周，调用占比从 <strong>1%</strong> 升至 <strong>15%</strong>，Claude 同期从 <strong>75%</strong> 降至 <strong>61%</strong>，两周迁走 <strong>14 个百分点</strong>。</li>
+    <li>SemiAnalysis 的 200 美元月卡实测：谷歌与 Claude 月卡用满均可兑换超 <strong>1 万美元</strong> API 额度，但切换到旗舰模型后 Claude 额度缩水近<strong>八成</strong>，谷歌更宽松；Google AI Ultra（20x）整月可兑约 <strong>3,477 美元</strong>（17.4 倍），Claude Ultra 约 <strong>2,460 美元</strong>（12.3 倍），且后者设"单模型最多用掉周额度一半"的限制。</li>
+    <li>第三方榜单快照：Gemini 4 Neon 在 Agent 与工具类榜单以 <strong>87.6</strong> 分居首，Claude Sonnet 5.5 为 85.8。</li>
+    <li>价格轴上，最便宜为 Gemini 2.5 Flash-Lite（每百万 Token 输入 <strong>0.10 美元</strong>、输出 <strong>0.40 美元</strong>），最贵为 GPT-6 Astra（<strong>10 / 50 美元</strong>）。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>竞争指标正从跑分转向"实际被调用份额"，而驱动力常常不是能力差而是套餐额度——订阅档位的隐性限流已经成为迁移成本的主要构成。这对旗舰定价形成硬约束：旗舰模型的"额度缩水"实质上是对重度开发者的变相涨价，一旦竞品给出更宽松的等效额度，迁移可以在两周内完成。两个需要验证的假设：一是这 14 个百分点能否留存（两周数据不足以证明粘性），二是 T3 Code 这类聚合路由层是否正在成为新的分发入口——谁掌握路由，谁就掌握定价权，而这会削弱模型厂商对终端价格的直接控制。</div>
+  <div class="src">来源：SemiAnalysis / T3 Code 统计 / BenchLeader / 新浪财经（2026-12-05 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">11</div><h3>Anthropic 开放 Claude Science 科研工作台：每张图附带可复跑代码，独立评审智能体核查引用</h3></div>
+  <div class="tags"><span class="tag t-up">产品发布</span><span class="tag t-blue">科研 Agent</span><span class="tag t-amber">智能体安全</span></div>
+  <ul class="facts">
+    <li>Anthropic 向付费用户开放 <strong>Claude Science</strong> 测试版，称是其生命科学布局迄今最重要一步；形态不是新模型，而是研究环境：可在会话内检索文献、跑分析、向集群投递重计算任务、起草图表与手稿。</li>
+    <li>协调智能体可启动其他智能体（含用户自建专家智能体）；另有<strong>独立评审智能体</strong>核查引用与计算、标记无法溯源的数字；每张图附带生成它的确切代码与软件环境，数月后仍可复跑。</li>
+    <li>生命科学插件内置基因组学、单细胞、蛋白质组、结构生物学与化学信息学技能，可查询 UniProt、PDB、Ensembl、ClinVar。</li>
+    <li>早期用户数据：艾伦研究所一位神经科学家把原本最长耗时<strong>两年</strong>的综述压缩为十篇百页长文；UCSF 一位流行病学家把神经胶质瘤研究的生殖系排查提速至原来的<strong>十分之一</strong>。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>科研 Agent 的竞争点从"能不能做"转到"能不能被审计"——代码与环境随图存档，是把可复现性做成产品特性，也是对"AI 生成不可溯源"这一采购障碍的直接回应。对企业侧的含义很实际：生命科学、材料、半导体验证这类高合规场景，采购决策的关键参数将是"审计留痕完整度"与"失败可回溯性"，而非模型分数。跟踪两点：这类工作台是否按"席位 + 算力"双层计费（决定其收入弹性），以及是否与实验室 LIMS／ELN 打通——后者决定它是工具还是基础设施。同一逻辑对国内厂商成立，只是入口更可能是政企知识库与公文场景。</div>
+  <div class="src">来源：Anthropic 官方 / 量子位 / AI 资讯日报（2026-12-06 至 12-07）</div>
+</div>
+
+<!-- ============ 下游 ============ -->
+<div class="section-head"><div class="bar"></div><h2>下游 · AI 应用落地 / 商业化 / 需求侧大单 / 监管环境</h2><span class="cnt">5 条</span></div>
+
+<div class="item">
+  <div class="hd"><div class="num">12</div><h3>NSA 拟对 AI 密码学研究设限：研究人员须持安全许可，谷歌 11 月、Anthropic 10 月已暂停</h3></div>
+  <div class="tags"><span class="tag t-amber">监管执法</span><span class="tag t-blue">安全合规</span><span class="tag t-up">基础设施升级</span></div>
+  <ul class="facts">
+    <li>路透社 12-06 援引两名知情人士：NSA 正考虑对 AI 企业密码学研究实施广泛限制，拟议内容包括要求从事敏感密码学工作的 AI 人员持有美国政府<strong>安全许可</strong>、限制商业 AI 用户利用模型查找加密算法漏洞、重大密码破解发现须<strong>第一时间通报 NSA</strong>。NSA 已把拟议规则分享给相关企业。</li>
+    <li>应 NSA 要求，谷歌、OpenAI 与 Anthropic 已暂停相关研究：谷歌实际于 <strong>11 月</strong>停止，Anthropic 自 <strong>10 月</strong>起搁置。</li>
+    <li>规则能否成为正式要求、如何实施均未确定。企业侧动作已落地：Anthropic 与 OpenAI 在 12-05 联合声明中承诺 <strong>2027 年上半年</strong>完成自有系统后量子迁移；微软 12-06 宣布加快 Edge 后量子过渡，<strong>2027-03-15</strong> 起停止信任 ECDSA P-256 CA 密钥。</li>
+    <li>行业联盟侧，亚马逊、Anthropic、苹果、Cloudflare、谷歌、Meta、微软、OpenAI、甲骨文九家已联署支持加速迁移至 NIST 后量子标准。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>管制的对象从"模型能力"转向"研究过程"，这是本轮最实质的变化——安全许可意味着前沿密码学研究被纳入涉密管理，公开论文的产出节奏会被制度性压低。产业含义有两面：① 后量子迁移从"建议"变成"有明确日期的基础设施工程"，2027 年上半年将成为证书、HSM、边缘设备与供应链的集中替换窗口，安全与合规服务商的订单可见度显著提升；② 研究不透明化会削弱第三方评估能力，与欧盟正在推进的透明度要求形成张力，跨国 AI 公司被迫同时执行"两套合规剧本"。跟踪 2027 年上半年 PQC 迁移的实际完成率与替换清单，而不是声明本身。</div>
+  <div class="src">来源：路透社 / 彭博社 / 环球网 / 同花顺财经（2026-12-06 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">13</div><h3>苹果双线试水 AI 入口：探索经第三方 AI 平台卖货，内部讨论为助手建应用商店</h3></div>
+  <div class="tags"><span class="tag t-up">商业化</span><span class="tag t-violet">生态开放</span><span class="tag t-blue">应用落地</span></div>
+  <ul class="facts">
+    <li>12-06 报道，苹果正探索通过<strong>第三方 AI 平台</strong>销售产品以承接 AI 购物流量，已开始招聘"AI 体验与平台集成"相关职位。</li>
+    <li>彭博社古尔曼称，苹果内部正讨论为 AI 助手建立<strong>应用商店</strong>：下载 iPhone 应用时自动安装相关智能助手，形态类似 iMessage 扩展。</li>
+    <li>顾虑在于可能颠覆 App Store 每年超 <strong>200 亿美元</strong>的业务，以及与谷歌的搜索协议收入，因此倾向在现有系统上叠加 AI，而非重构 iOS。</li>
+    <li>对照侧，第三方榜单显示 Gemini 4 Neon 在 Agent 类评测以 87.6 分居首，苹果自有助手尚未进入前列；谷歌 AI 编程工具 Antigravity 周活已突破 <strong>500 万</strong>。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>苹果的动作说明入口争夺已从"谁的模型强"转向"谁在交易发生前被调用"。若 AI 助手成为新的分发层，App Store 的抽佣模型会被绕开，苹果必须在"守住 200 亿美元存量"与"不丢失下一代入口"之间取舍，这正是它选择叠加而非重构的原因。对卖方的含义：Agent 时代的平台税会从"应用内购买"迁移到"路由与推荐位"，掌握 Agent Directory 与支付通道的玩家（苹果、谷歌、Visa）将重新分配价值链；国内的对应物是智能体身份标识与委托核验规则。跟踪苹果是否给出助手分发的正式规则与抽佣口径——这将是 Agent 商业化的第一份平台级定价文件。</div>
+  <div class="src">来源：彭博社 / 同花顺财经 / 36 氪（2026-12-06 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">14</div><h3>具身智能评价标尺从「演示」转向「作业」：马鞍山 13 赛项百队参赛，同日三笔融资，Optimus 定档 2027Q4 交付</h3></div>
+  <div class="tags"><span class="tag t-green">具身智能</span><span class="tag t-blue">应用落地</span><span class="tag t-up">融资</span></div>
+  <ul class="facts">
+    <li>12-05 至 12-06，2026 人形机器人与具身智能实景实训挑战赛在安徽马鞍山举行，围绕物流、制造、服务、安全、文体<strong>五大场景</strong>设 <strong>13 个赛项</strong>、<strong>100 余支</strong>赛队，考场设在真实生产生活场所，重点考核任务稳定性、复杂环境适配与人机协同安全。</li>
+    <li>政策口径：工信部与国资委 6 月启动实景实训专项行动，目标 2026 年底完成应用验证与常态部署、凝练<strong>百个以上</strong>高价值场景、带动<strong>万台级</strong>落地能力。</li>
+    <li>12-06 同日三笔融资：鹿明机器人完成<strong>数亿元</strong> A+ 轮（中泰资本、锡洲国际、柯力传感等）；维泛智能完成数亿元天使轮（具身"大小脑"融合芯片）；达显身手机器人完成数亿元融资（顺为资本持续加注）。</li>
+    <li>马斯克在 2026 年度股东大会披露：Optimus 预计 <strong>2027Q4</strong> 前后规模量产并对外交付，长期将贡献特斯拉约 <strong>80%</strong> 收入；AI5 算力约为两块 AI4 的 5 倍，2027Q2 量产并优先供给机器人。</li>
+    <li>资金节奏在降温：2026 上半年国内具身智能融资 <strong>935 亿元</strong>、<strong>322 起</strong>；10 月单月降至 <strong>33 起</strong>、<strong>101.05 亿元</strong>，环比分别减少 45% 与 8.4%。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>评价体系从"能跑能跳"变为"能不能在工厂里连续干"，估值锚随之从 demo 视频切换到单机日均有效工时与 MTBF——而这两个指标目前几乎没有公司披露，意味着 2027 年会出现第一批"交付即暴雷"的订单。资金端已开始分层：上半年 322 起、10 月 33 起，总量收缩而头部集中；同时融资热点从本体转向"大小脑融合芯片"与灵巧手，本体厂商的估值溢价在下移。跟踪指标应锁定三件事：实景场景的连续作业时长、单场景替换人工的 ROI 回收期、以及订单中"验收条款"的严格程度。</div>
+  <div class="src">来源：证券日报 / 北京商报 / 盖世汽车 / 新浪财经（2026-12-05 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">15</div><h3>小鹏 Robotaxi「悠游」本月面向公众开放，获批广州全域 L4 示范运营资质</h3></div>
+  <div class="tags"><span class="tag t-up">商业化落地</span><span class="tag t-blue">自动驾驶</span><span class="tag t-green">应用落地</span></div>
+  <ul class="facts">
+    <li>小鹏宣布 Robotaxi 品牌「<strong>小鹏悠游</strong>」本月起面向社会开放运营，已获批<strong>广州全域</strong> L4 级示范运营资质。</li>
+    <li>从主驾有人测试到无人测试仅用 <strong>8 个月</strong>；计划 2026 年底在部分区域开启主驾无人示范运营。</li>
+    <li>行业侧数据：今年以来 L2 级组合驾驶辅助乘用车渗透率 <strong>70.5%</strong>，领航驾驶辅助 <strong>34.2%</strong>，首批 L3 级有条件自动驾驶车型已在特定区域上路。</li>
+    <li>广州车展同期：展车总数 1,106 辆，新能源展车 707 辆、占比超六成；10 月新能源乘用车零售渗透率 67.5%。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>全域 L4 示范运营牌照加面向公众收费，是 Robotaxi 从"测试里程"进入"单车经济模型"的分界点——单位里程成本、空驶率、远程接管率将首次拥有公开可比的运营数据，这三项决定车队是否具备扩张的资本条件。对小鹏的含义是收入结构从"卖车"扩展到"运力运营"，估值方法需要拆分；对产业链的传导集中在激光雷达、域控与"去高精地图"方案的成本下降。需要冷静的是，"示范运营"仍受区域与时段限制，2027 年的关键变量是跨城互认与事故责任归属规则，而非技术指标。</div>
+  <div class="src">来源：小鹏汽车官方 / 证券日报 / 广州日报 / 人民日报（2026-12-06 至 12-07）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">16</div><h3>Cognition 完成逾 30 亿美元融资、估值 780 亿美元，年化收入由 9 亿升至 14 亿美元</h3></div>
+  <div class="tags"><span class="tag t-up">融资</span><span class="tag t-violet">业绩前瞻</span><span class="tag t-blue">商业化落地</span></div>
+  <ul class="facts">
+    <li>Devin 开发商 Cognition 完成逾 <strong>30 亿美元</strong>融资，Founders Fund、General Catalyst、Lightspeed、Khosla Ventures、Avenir 领投；估值 <strong>780 亿美元</strong>，较 9 月的 480 亿上涨逾 <strong>60%</strong>，较 5 月的 260 亿翻三倍，成为估值最高的独立 AI 编码公司。</li>
+    <li>经营数据：年化收入自 9 月以来由近 <strong>9 亿美元</strong>升至超 <strong>14 亿美元</strong>；Devin 每日合并 PR 数增长 <strong>95%</strong>，会话成本效率提升最高 <strong>40%</strong>。</li>
+    <li>客户包括英伟达、高盛、奔驰、花旗、NASA 与美国海军；零售商 Gap 用 Devin 在宕机前定位并修复网站问题。</li>
+    <li>新资金投向两块：能"负责一整块业务"的同事型智能体，以及随模型攻防能力增强而愈发重要的安全防御。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>780 亿／14 亿年化 ≈ <strong>56 倍 PS</strong>，把编程 Agent 推到整个 AI 应用层的最高估值倍数，等于给所有垂类 Agent 设定了估值锚——短期会带动"编程 Agent 可比公司"整体重估。但需要分清收入质量：PR 合并数与会话成本效率是运营指标，不是留存指标，而 Coding Agent 的续费率高度依赖底层模型换代节奏，底层每升级一次，中间层价值就被压缩一次。这条为补录（首发 12-03），用于补齐应用层估值坐标；后续跟踪 NDR（净收入留存率）与来自非编程场景的收入占比。</div>
+  <div class="src">来源：Cognition 官方 / 腾讯新闻 / 36 氪（2026-12-03 官宣，12-06 至 12-07 汇总）</div>
+</div>
+
+<!-- ============ 延伸线索 ============ -->
+<div class="section-head"><div class="bar"></div><h2>延伸线索（不计入主榜，供次日跟踪）</h2></div>
+<div class="extra">
+  <ul>
+    <li><b>线索一｜光模块检测环节被资本重估：</b>快意电梯拟以 <strong>4.68 亿元</strong>（增资 5,000 万 + 股权转让 4.18 亿）取得上海江木智能 60% 股权，标的主营面向算力网络与数据中心的 CPO／NPO 及 400G／800G／1.6T 光模块测试设备；收益法评估增值率 <strong>1,235.30%</strong>，原股东承诺 2026—2028 累计净利不低于 <strong>2.1 亿元</strong>，预计形成商誉约 <strong>3.6 亿元</strong>（尚需股东会审议）。跨界高溢价并购是 CPO 测试设备稀缺性的侧证，也是 2027 年商誉减值的前置风险项。</li>
+    <li><b>线索二｜AI 研发 AI 进入资本定价：</b>Discovery Loop 完成 <strong>12 亿美元</strong>种子轮，Radical Ventures 与 Khosla Ventures 联合领投，Lightspeed、Kleiner Perkins、Alphabet 参投，个人投资者含 Hinton、LeCun、李飞飞；创始团队为 Jeff Dean（CEO）、Sanjay Ghemawat、Quoc Le、Oriol Vinyals，内部已完成 <strong>5,000 余轮</strong>自动实验迭代。另 Nuvacore 拟敲定超 2 亿美元 A 轮（Coatue 领投、Arm 战投），估值逾 22 亿美元，方向是面向 Agent 负载重造通用 CPU。</li>
+    <li><b>线索三｜垂直模型与 API 细节更新：</b>微软发布 MAI Transcribe 2.5 语音识别模型（HN 386 分）；腾讯 HyMath 开源面向数学研究的可靠助手（HN 572 分，当日最高）；Gemini API 支持会话中途更新 system instruction；阶跃星辰启动 StepThesis 科研助力计划，向高校、院所与企业研究者乃至高中生开放 Step 系列 API 额度。</li>
+    <li><b>线索四｜智能体治理标准先行：</b>全球数据资产理事会发布 <strong>103 页</strong>《可信智能体互联白皮书》，主张在 A2A 与 MCP 之间补上委托上下文与信任验证层，预测全球活跃智能体将从 <strong>7,940 万</strong>个增至 <strong>22.16 亿</strong>个（机构预测，非既成事实）。同期 DeepSeek 发布《AI 系统性风险管理政策摘要》，按 L1／L2／L3 三级划分风险能力并差异化发布，L3 级须通过严格安全评估。</li>
+  </ul>
+</div>
+
+<footer>
+  <h4>信源清单与校验说明</h4>
+  <ol>
+    <li><b>上游</b>：摩尔线程公告、上海证券报、证券时报、经济参考报、中国基金报；经济日报／中国经济网、腾讯新闻、中国电信星辰大模型技术报告；英伟达 GTC 2026 华盛顿（腾讯新闻转述）；首尔经济日报、AWS re:Invent 2026、彭博社；证券时报、工商时报、盖世汽车、新浪财经。</li>
+    <li><b>中游</b>：GitHub（google-deepmind）、同花顺财经、新智元；腾讯新闻、财联社、IT之家、Artificial Analysis；微软亚洲研究院／GitHub、量子位、机器之心；SemiAnalysis、T3 Code 统计、BenchLeader；Anthropic 官方。</li>
+    <li><b>下游</b>：路透社、彭博社、环球网、同花顺财经；彭博社（古尔曼）、36 氪；证券日报、北京商报、盖世汽车；小鹏汽车官方、广州日报、人民日报；Cognition 官方。</li>
+    <li>已剔除范围：自媒体爆料、小道传闻、纯营销软文、无原始信源的二次转载内容，以及与其他交易日已覆盖事项重复的事件（详见下方提示第 ⑥ 条）。</li>
+  </ol>
+  <div class="disc">
+    <b>免责与不确定性提示：</b>本报告为公开信息汇编，仅供研究参考，不构成任何投资建议。<br>
+    ① NSA 拟议限制措施仍处讨论阶段，未见正式文件，"是否成为正式要求及如何实施"均未确定；"谷歌 11 月、Anthropic 10 月暂停相关研究"来自匿名信源，企业未逐一确认。<br>
+    ② 英伟达与 Cerebras 合作的具体范围、OpenAI 300MW 自研 ASIC 与 Meta 375MW 谷歌 TPU 的洽谈进度均未经各方正式确认；"十几个百分点融资利率"属媒体口径。<br>
+    ③ 摩尔线程 2 万卡订单的终端客户身份、单卡价格与收入确认期间均未披露，公司明确提示"未来新增订单存在不确定性"，本报告不据此推算营收。<br>
+    ④ MiniMax M4 权重尚未发布，"国产第一"为第三方榜单与厂商自报口径；Qwen4-35B-A3B 的参数规模在不同信源存在 350 亿／560 亿的表述差异（是否计入 PLE 嵌入参数），故本报告未采用其参数数字。<br>
+    ⑤ DeepMind 对 1,109 篇论文的"不匹配"标注不等于原论文被证伪，官方已明确说明，不应作等同解读；该库尚未经同行评审。<br>
+    ⑥ 日期归属说明：Cognition 融资为 12-03 官宣，本期补录以补齐应用层估值坐标；中国电信 Xing4.1-Preview 于 12-04 发布、11 月下旬开源，本期条目锚定 12-06 首次披露的训练集群与架构细节。12-06 期已覆盖 OpenAI／Anthropic 后量子联合声明与欧盟拟调查事项，本期不重复，仅补 NSA 拟议监管与微软 Edge 迁移两个新增进展。<br>
+    ⑦ 马斯克关于 GPU 租金"大幅上涨／下降"的表述为定性描述，未给出价格区间、样本量与统计口径，不宜直接用于租金指数建模。
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
