@@ -2,9 +2,9 @@
   "schema_version": 1,
   "dataset": "workbuddy_ai_news_board",
   "source": "/Users/liyanqiao/Documents/WorkBuddy/AI每日新闻/ai-news-board",
-  "synced_at_utc": "2026-12-08T01:05:14Z",
+  "synced_at_utc": "2026-12-09T01:09:36Z",
   "board": "index.html",
-  "board_sha256": "303cbe64bc0b323ddb10894e88cbf40782b095a738dc8f9f9931ff2de204100f",
+  "board_sha256": "132334d063702d862837cf44fb2c22ac293529b3f661494560146e7f4f5cc1df",
   "reports": [
     {
       "file": "reports/AI产业链重大事件复盘_2026-10-13.html",
@@ -265,7 +265,12 @@
       "file": "reports/AI产业链重大事件复盘_2026-12-08.html",
       "bytes": 49336,
       "sha256": "d76bedfbeb966ccae8f344d63b7b4dc095b9567a07f430f69888b9c8bcb6a61e"
+    },
+    {
+      "file": "reports/AI产业链重大事件复盘_2026-12-09.html",
+      "bytes": 46753,
+      "sha256": "20b8b3420526407bccf5d0f6a10d37c34b172e14b378f60aecdb5ac7039d1ca8"
     }
   ],
-  "report_count": 52
+  "report_count": 53
 }
