@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI行业早报 · 2026-12-20</title>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#1a1d21;
+    --ink-2:#4a5158;
+    --ink-3:#7c848c;
+    --line:#e3e6ea;
+    --up:#d92b2b;
+    --up-bg:#fdf0f0;
+    --blue:#1a5fd0;
+    --blue-bg:#eef4fe;
+    --green:#0f7a4d;
+    --green-bg:#edf7f1;
+    --amber:#a8631a;
+    --amber-bg:#fdf5e9;
+    --violet:#6b3fc7;
+    --violet-bg:#f2eefc;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.7;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px;}
+  header.top{
+    background:linear-gradient(135deg,#111827 0%,#1f2937 55%,#2b3445 100%);
+    color:#fff;border-radius:18px;padding:34px 36px 30px;margin-bottom:26px;
+    box-shadow:0 10px 30px rgba(15,23,42,.18);
+  }
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8fa3bd;margin:0 0 12px;}
+  header.top h1{margin:0 0 14px;font-size:30px;line-height:1.3;font-weight:700;letter-spacing:-.01em;}
+  header.top .sub{color:#b8c4d4;font-size:14.5px;margin:0;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#dbe4ef;
+    padding:5px 12px;border-radius:999px;font-size:12.5px;}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:30px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .stat .n{font-size:24px;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
+  .stat .l{font-size:12.5px;color:var(--ink-3);margin-top:2px;}
+  .stat.hl .n{color:var(--up);}
+  .section-head{display:flex;align-items:center;gap:12px;margin:38px 0 16px;}
+  .section-head .bar{width:4px;height:22px;border-radius:2px;background:var(--ink);}
+  .section-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;}
+  .section-head .cnt{font-size:12.5px;color:var(--ink-3);margin-left:auto;
+    background:#fff;border:1px solid var(--line);padding:3px 10px;border-radius:999px;}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin-bottom:14px;transition:box-shadow .18s ease;}
+  .item:hover{box-shadow:0 6px 20px rgba(15,23,42,.07);}
+  .item .hd{display:flex;gap:12px;align-items:flex-start;}
+  .num{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:#111827;color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;margin-top:1px;}
+  .item h3{margin:0;font-size:16.5px;font-weight:700;line-height:1.45;letter-spacing:-.01em;}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 12px;}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:6px;font-weight:600;white-space:nowrap;}
+  .t-up{background:var(--up-bg);color:var(--up);}
+  .t-blue{background:var(--blue-bg);color:var(--blue);}
+  .t-green{background:var(--green-bg);color:var(--green);}
+  .t-amber{background:var(--amber-bg);color:var(--amber);}
+  .t-violet{background:var(--violet-bg);color:var(--violet);}
+  .facts{margin:0 0 12px;padding:0;list-style:none;}
+  .facts li{position:relative;padding-left:16px;margin-bottom:6px;font-size:14.5px;color:var(--ink-2);}
+  .facts li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;
+    border-radius:50%;background:#c2cad4;}
+  .facts strong{color:var(--ink);font-weight:600;}
+  .impact{background:#fafbfc;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;
+    padding:11px 14px;font-size:14px;color:var(--ink-2);}
+  .impact b{color:var(--blue);font-weight:700;}
+  .src{margin-top:11px;font-size:12.5px;color:var(--ink-3);}
+  .src b{color:var(--ink-3);font-weight:600;}
+  .extra{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;}
+  .extra ul{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);}
+  .extra li{margin-bottom:8px;}
+  .extra li b{color:var(--ink);}
+  footer{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;}
+  footer h4{margin:0 0 10px;font-size:14px;font-weight:700;}
+  footer ol{margin:0;padding-left:20px;color:var(--ink-2);font-size:13.5px;}
+  footer li{margin-bottom:5px;}
+  .disc{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--ink-3);line-height:1.65;}
+  .disc b{color:var(--ink-2);}
+  @media (max-width:720px){
+    .stats{grid-template-columns:repeat(2,1fr);}
+    header.top{padding:26px 22px;}.wrap{padding:24px 14px 60px;}
+    header.top h1{font-size:23px;}
+  }
+</style>
+<link rel="stylesheet" href="../navigation.css">
+</head>
+<body>
+<div class="wrap">
+<a class="return-link" href="../index.html">← 返回 AI 新闻日报</a>
+
+<header class="top">
+  <p class="kicker">AI Industry Daily Recap · Sell-Side Research</p>
+  <h1>AI行业早报</h1>
+  <p class="sub">2026年12月20日（北京时间）</p>
+  <div class="meta-row">
+    <span class="chip">15 条重大事件</span>
+    <span class="chip">上游 6 · 中游 4 · 下游 5</span>
+    <span class="chip">中英文全球信源交叉验证</span>
+    <span class="chip">已剔除传闻类自媒体线索</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat hl"><div class="n">960 MW</div><div class="l">亚马逊拟投 Vistra 宾州核电：12 座 Xe-100 小型堆，另寻求 20 年 PPA 锁定 1.8GW 现役核电</div></div>
+  <div class="stat hl"><div class="n">33.21 亿元</div><div class="l">智微智能天津智算中心：960 台服务器、10,880P（FP16），已签训练合同 9,940.39 元/P/月</div></div>
+  <div class="stat"><div class="n">284B / 13B</div><div class="l">Prime Intellect 开源 INTELLECT-4：MoE、13B 激活、1M 上下文，$0.10 / $0.40 每百万 Token</div></div>
+  <div class="stat"><div class="n">3 亿美元</div><div class="l">银河通用新一轮融资，中国移动链长基金领投；知情人士称估值超 200 亿元</div></div>
+</div>
+
+<!-- ============ 上游 ============ -->
+<div class="section-head"><div class="bar"></div><h2>上游 · 芯片 / 算力 / 光互联 / 云算力 / 大额订单</h2><span class="cnt">6 条</span></div>
+
+<div class="item">
+  <div class="hd"><div class="num">1</div><h3>亚马逊拟投 Vistra 宾州核电：配 12 座 Xe-100 小型堆共 960MW，再以 20 年 PPA 锁定 1.8GW 现役核电</h3></div>
+  <div class="tags"><span class="tag t-up">大额投资</span><span class="tag t-blue">算力基建</span><span class="tag t-amber">电力约束</span></div>
+  <ul class="facts">
+    <li>12-19 披露的文件显示，亚马逊计划投资 Vistra 位于宾夕法尼亚州的 Beaver Valley 核电场址，建设<strong>十余座（约 12 座）X-Energy Xe-100 小型模块化反应堆</strong>，总装机容量最高 <strong>960MW</strong>（单座设计电功率 80MW），选址距匹兹堡西北约 40 公里。</li>
+    <li>同时寻求与 Vistra 签署 <strong>20 年购电协议</strong>，采购该场址现有两座在运反应堆的电力，合计装机约 <strong>1.8GW</strong>；按 1GW 约可供应 80 万户家庭用电估算，现役机组体量约为新建小堆的 1.9 倍。</li>
+    <li>这是亚马逊与 X-Energy 的<strong>第三个合作项目</strong>，双方目标到 2039 年为美国电网新增至少 <strong>5GW</strong> 核电；Vistra 已获美国能源部最高约 <strong>42 亿美元</strong>有条件贷款承诺，用于改造宾州与俄亥俄两处核电设施。</li>
+    <li>投资规模、正式购电条款、许可节点与商运日期均未披露；亚马逊与 Vistra 均拒绝对文件置评，项目仍处计划推进阶段。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>AI 数据中心的电力约束正在从「签长约买电」升级为「直接投资建堆 + 长约锁存量」的双层结构：20 年 PPA 锁定的是立刻可用的 1.8GW 零碳基荷，12 座 SMR 押注的是 2029 年后的增量。对产业链，这意味着核电运营商（Vistra、Constellation）从电力卖方变成 AI 资本开支的合资方，SMR 供应链（X-energy 及其燃料、压力容器、汽轮机配套）拿到可复制的「超大规模云厂商第三单」；对电网，数据中心新增负荷被提前证券化。观察点：SMR 最终投资决策、州级与 NRC 许可、PPA 电价是否含容量溢价；若复制到其他州，核电资产估值将按「AI 期权」而非「公用事业」重定价。风险：960MW 为园区规划容量而非已可供电量，建设周期与成本超支风险高。</div>
+  <div class="src">来源：智通财经 / 腾讯新闻（BlockBeats）/ 财联社（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">2</div><h3>英伟达把出口合规审查下沉到 Neocloud 下游：要求审查间接客户、上报违规线索，GPU 采购周期由 8 个月拉长至 12 个月</h3></div>
+  <div class="tags"><span class="tag t-amber">出口管制</span><span class="tag t-blue">云算力</span><span class="tag t-up">合规成本</span></div>
+  <ul class="facts">
+    <li>据 CNBC 12-19 报道，英伟达进一步扩大出口管制合规要求：要求 AI 算力服务商（Neocloud）<strong>审查通过其直接客户间接使用 GPU 算力的下游企业</strong>，在英伟达要求时提供核查记录，并<strong>直接上报已知或疑似违反美国出口管制的行为</strong>。</li>
+    <li>该要求是在美国 11 月 19 日出台限制第三国数据中心「远程访问先进 AI 芯片」新规后，向新云服务商追加的；两名知情人士预计，新增合规审查可能导致<strong>部分英伟达芯片交付延迟</strong>。</li>
+    <li>渠道端体感：新加坡芯片经销商 SourceIT 销售称，小规模 GPU 集群采购的 KYC 流程明显延长，<strong>部分交易需实地核查数据中心</strong>，采购周期已从约 <strong>8 个月延长至约 12 个月</strong>。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>出口管制的执行主体从「BIS 执法 + 芯片厂报关」延伸到「Neocloud 做 KYC、做尽调、做举报」：责任链每多一层，区域云商与二房东的合规成本、审批时滞与法律风险就多一层。结果之一是算力供给分层——具备法务、审计与位置核验能力的大型 CSP 拿到确定性，中小区域云与新云被迫承担更长交付周期和更高客户尽调成本；结果之二是英伟达对芯片「最终去向」的掌控力进一步强化，与所谓「保留所有权、按小时收租」的新模式互补。观察点：是否有 Neocloud 因合规无法举证而被暂停供货；东南亚 GPU 集群实际交付周期是否继续拉长；对国产算力出海反而是替代窗口。</div>
+  <div class="src">来源：CNBC / 腾讯新闻（BlockBeats）（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">3</div><h3>智微智能 33.21 亿元天津智算中心：960 台服务器、10,880P，已签训练合同均价 9,940.39 元/P/月高于预估，在手需求超 15,000P</h3></div>
+  <div class="tags"><span class="tag t-up">算力大单</span><span class="tag t-blue">智算中心</span><span class="tag t-violet">定价上行</span></div>
+  <ul class="facts">
+    <li>12-19 智微智能发布向特定对象发行股票审核问询函回复（修订稿）：拟投资 <strong>33.21 亿元</strong>在天津建设智算中心，其中拟用募集资金 <strong>22 亿元</strong>；设备购置费 <strong>32.29 亿元</strong>，占总投资 97.23%。</li>
+    <li>项目拟租赁外部机房、采购并改配调优服务器，建成后新增智算训练与推理服务器共 <strong>960 台</strong>（不含备机），新增智能算力 <strong>10,880P</strong>（FP16 稠密）；建设周期 1 年、运营期 5 年，满负荷预计年营收 <strong>9.33 亿元</strong>。</li>
+    <li>定价信号：原计划近一半算力用于推理，但截至回复日已签署合同<strong>全部为智算训练服务</strong>；平均单价达 <strong>9,940.39 元/P/月</strong>，较原预估高出约 <strong>2.24%</strong>，公司称因下游需求增长、高性能算力供应紧张、服务价格整体上涨。</li>
+    <li>需求覆盖：已与国内头部互联网厂商、大模型厂商等签署正式合同及意向，在手订单对应训练服务器近 <strong>300 台</strong>、算力需求合计超 <strong>15,000P</strong>，对募投新增算力与运营期总收入的覆盖率均超过 100%；在手合同主要为 5 年期长单，设备采购合同已覆盖在手订单需求。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>这份问询回复同时给出两个可验证的产业信号：①训练算力仍是硬通货——公司原想按「训练+推理」各半配置，结果签出去的全是训练单，说明推理侧规模释放慢于扩产节奏，训练租金更坚挺；②算力租金止跌回升的微观证据——9,940 元/P/月高于可研预估 2.24%，与市场对「算力过剩、租金下行」的担忧相反，至少在国产第三方智算中心的长单口径下价格有支撑。对估值：以 33.21 亿元投资对应 9.33 亿元年收入，静态回收期约 3.6 年，但依赖 100% 利用率与 5 年期长约；需跟踪实际上架率、电价与国产卡/英伟达卡配比，以及推理需求何时接棒。</div>
+  <div class="src">来源：智微智能审核问询函回复（修订稿）/ 网易财经（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">4</div><h3>三星公布 zHBM：晶圆对准混合键合把内存直接叠在 AI 加速器上方，目标性能达 HBM4E 的 8 倍、能效提升 3 倍</h3></div>
+  <div class="tags"><span class="tag t-green">技术革新</span><span class="tag t-blue">先进封装</span><span class="tag t-amber">远期路线</span></div>
+  <ul class="facts">
+    <li>12-19 外媒 Wccftech 报道，三星披露全新 <strong>zHBM</strong> 高带宽内存架构：放弃传统 HBM 在 AI 芯片侧边摆放的 2.5D 封装，改用 <strong>晶圆对晶圆（W2W）混合键合</strong>把内存芯片直接垂直堆叠在计算芯片上方。</li>
+    <li>三星给出的目标：系统性能最高可达已送样的 <strong>HBM4E 的 8 倍</strong>，能效提升 <strong>3 倍</strong>，同时大幅降低热阻，改善 AI 芯片高负载散热；因数据传输距离大幅缩短而获得带宽与功耗收益。</li>
+    <li>架构支持高度定制：客户可在内存与 AI 芯片之间的夹层嵌入自研 IP 内核，灵活扩展容量或增强特定运算；这与 HBM4 起「base die 可定制」的方向一致但更进一步。</li>
+    <li>进度：zHBM 目前仍处<strong>概念与研发阶段</strong>，未公布确切量产时间，预计 <strong>2029 年之后</strong>才有望商用；对比 HBM4E 已送样、HBM4 已量产。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>HBM 的竞争维度正从「层数、带宽、容量」转向「内存放在哪里」：zHBM 把存储从「旁边的堆栈」变成「芯片上的夹层」，本质是用 3D 混合键合重写计算—存储的物理距离，若成立将同时冲击中介层（CoWoS 类）价值量分配与 HBM 单颗 ASP 的定义方式（按「存算一体模块」而非「颗粒」计价）。对设备链，W2W 混合键合、超薄减薄、CMP、清洗与检测是确定性受益方向；对存储三巨头，三星借此在 HBM4E 落后 SK 海力士的格局下押注下一代架构弯道超车。风险：2029 年后的路线意味着 3 年内无收入；8× 是系统级目标而非实测；散热与良率、可维修性、与代工厂 3D 堆叠路线（如 SoIC）的竞合都未验证。</div>
+  <div class="src">来源：Wccftech（经环球网）（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">5</div><h3>德科立拟发 12 亿元可转债加码 AI 光连接：扩产 DCI、800G 高速光模块与 OCS 三条线，建设期 36 个月</h3></div>
+  <div class="tags"><span class="tag t-up">再融资</span><span class="tag t-green">光互联</span><span class="tag t-blue">产能扩张</span></div>
+  <ul class="facts">
+    <li>12-18 晚德科立公告，拟向不特定对象发行可转换公司债券，募集资金总额不超过 <strong>12 亿元</strong>，扣除费用后投向「<strong>AI 算力及数据中心光连接高端产品产业化能力提升项目</strong>」及补充流动资金。</li>
+    <li>项目建设地点为江苏无锡，建设期 <strong>36 个月</strong>，拟购置土地厂房与先进设备，建设 <strong>DCI 设备、高速率光模块、OCS（光路交换机）</strong>三条生产线，提升高端光连接产品产业化能力。</li>
+    <li>进展口径：800G DCI 产品已推出并小批量供货；800G 数通光模块开始批量交付；OCS <strong>64×64</strong> 规格样品已推出、正在客户端测试；公司此前称 2026、2027 年暂不将 OCS 计入收入规划，但已启动 OCS 产能新建与扩建。</li>
+    <li>公司差异化在于「光放大器 + 光模块 + 光传输子系统」综合能力，在 DCI 场景可向设备商供应核心器件而非仅做模块价格竞争；2026 年四季度重点为稳定交付、优先排产高毛利数通产品，关注利润率能否止跌。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>光互联的资本开支正从「800G/1.6T 模块扩产」扩散到 <strong>DCI + OCS</strong> 的机房内/间全光交换：OCS 是超大规模集群从「电交换」走向「光交换」、降低功耗与跨机柜组网成本的关键，当前仍处 64×64 样品客户验证期，说明国产 OCS 进入产业化前夜。对二线光通信厂商，这是一次从电信传输向 AI 数通/DCI 的结构转型融资——36 个月建设期意味着产能兑现要到 2028—2029 年，恰与 1.6T→NPO/CPO 切换窗口重叠。观察点：可转债审核进展、OCS 客户验证转订单的时点、800G 数通毛利率，以及高毛利产品占比能否对冲电信业务下滑。</div>
+  <div class="src">来源：德科立公告 / 科创板日报（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">6</div><h3>DeepX 获韩国进出口银行 200 亿韩元直投：D 轮累计约 2,070 亿韩元、估值 2.85 万亿韩元，DX-M2 采用三星 2nm 瞄准 5W 端侧生成式 AI</h3></div>
+  <div class="tags"><span class="tag t-up">融资</span><span class="tag t-green">端侧推理</span><span class="tag t-amber">先进制程</span></div>
+  <ul class="facts">
+    <li>12-19 韩国报道：超低功耗 AI 半导体公司 DeepX 获韩国进出口银行（Eximbank）<strong>200 亿韩元</strong>直接投资，为该行继 Furiosa AI 之后第二家直投的 AI 芯片公司；理由是其总订单中<strong>海外占比达 59%</strong>。</li>
+    <li>DeepX 自 7 月起以多轮 close 方式推进 D 轮，六轮累计发行规模约 <strong>2,070 亿韩元</strong>，投前估值 <strong>2.85 万亿韩元</strong>，计划年内以 2,500—2,700 亿韩元规模完成本轮；第一代芯片 DX-M1 去年量产（三星 5nm、<strong>25 TOPS</strong>、<strong>3—5W</strong>），已获 10 余国客户订单。</li>
+    <li>下一代 <strong>DX-M2</strong> 转用<strong>三星 2nm</strong> 工艺，目标以约 <strong>5W</strong> 功耗在机器人、工业设备、无人机、智能工厂与 AI 摄像头内运行生成式 AI；上月已向三星代工交付原型设计数据，计划明年 <strong>Q2 提供客户评价样品、Q4 初始量产</strong>。</li>
+    <li>2027 年 1 月 CES 将公布 DX-M2 路线图与机器人软件平台 <strong>DX-Newton</strong>；CEO 金纳元为前苹果芯片设计工程师，曾参与 A11 Bionic 与 M1 研发。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>「浅海」叙事开始拿到政策性金融背书：当 GPU 占据数据中心深海，机器人/工业设备需要的 5W 级 NPU 成为独立赛道，韩国把 AI 半导体出口作为国家产业政策来投（进出口银行直接入股而非贷款）。DX-M2 采用三星 2nm 意味着端侧 NPU 也在追逐最先进制程以在 5W 功耗内跑生成式模型，将推高三星先进制程的订单能见度；同时与高通、联发科、地平线、爱芯等在中高端端侧推理正面竞争。观察点：DX-M2 客户评价结果与 Q4 量产良率、海外订单集中度、以及头部机器人厂商是否会采用「端侧小模型 + 云端大模型」分层架构；风险是本轮估值 2.85 万亿韩元对应尚未规模盈利的公司，韩国政策性资金给的是「出口期权」溢价。</div>
+  <div class="src">来源：CEO Today / 韩国进出口银行（2026-12-19）</div>
+</div>
+
+<!-- ============ 中游 ============ -->
+<div class="section-head"><div class="bar"></div><h2>中游 · 大模型发布 / 开源上新 / 推理与定价</h2><span class="cnt">4 条</span></div>
+
+<div class="item">
+  <div class="hd"><div class="num">7</div><h3>Prime Intellect 开源 INTELLECT-4：284B MoE、13B 激活、1M 上下文，基于 DeepSeek-V4-Flash 后训练，API 定价 $0.10/$0.40</h3></div>
+  <div class="tags"><span class="tag t-up">开源上新</span><span class="tag t-green">递归语言模型</span><span class="tag t-violet">效率定价</span></div>
+  <ul class="facts">
+    <li>12-19 Prime Intellect 发布并开源 <strong>INTELLECT-4</strong>：<strong>284B 参数 MoE、每 Token 仅激活 13B</strong>、<strong>1M Token</strong> 上下文窗口，以 DeepSeek-V4-Flash-Base 为基座，在自有 Model Factory 技术栈上独立完成数据生成、SFT、异步强化学习与评测全流程后训练。</li>
+    <li>定位为原生<strong>递归语言模型（RLM）</strong>：在持久内核中写 Python 执行动作、从代码里调用工具、把子任务委派给子 Agent、自行压缩上下文以越过上下文窗口继续工作；与多 Agent/长程工作 harness <strong>Prime Agent</strong> 联合设计训练。</li>
+    <li>训练与评测：RL 在 <strong>456 块 B200 GPU</strong> 上运行 <strong>1,130 步、历时 9.5 天</strong>、完成超 <strong>500 万次 rollout</strong>；Terminal-Bench 2.1 得分 <strong>81.0</strong>、DeepSWE 1.1 得分 <strong>58.0</strong>；官方称部分长程基准超过 GLM-5.3 Flash、Inkling 2 Small/Mini、Beam 1.0 与 DeepSeek-V4-Flash-0731。</li>
+    <li>开放与定价：权重在 Hugging Face 开放，OpenRouter 上 <strong>$0.10/百万输入、$0.40/百万输出</strong>（缓存输入 $0.01），首日获 vLLM 支持，并提供免费端点；Prime Intellect 称免费层使用轨迹将用于训练下一代 INTELLECT-4.1。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>①开源模型竞争从「追基座」转向「后训练 + harness 联合设计」：Prime Intellect 没有重训基座，而是用中国开源模型（DeepSeek-V4-Flash-Base）做全流程 RL 后训练，验证了「基座外部化、Agent 能力内部化」的路线，后训练算力门槛（456 卡 9.5 天）已低到中等实验室可负担；②$0.10/$0.40 的定价把「长程 Agent」的 Token 成本压到极致，对闭源中档模型（Gemini Helium $1.50/$7.50）形成 10 倍以上价差，长程任务越多、越利好低价开源模型；③「递归语言模型 + 上下文自压缩 + 子 Agent 委派」成为 2027 年 Agent 架构主流候选之一，推理栈需要支持超长会话的持久内核与状态管理。风险：评测为厂商口径、尚无独立复现；RLM 长链条工具调用的稳定性待第三方检验。</div>
+  <div class="src">来源：Prime Intellect 官方博客 / Hugging Face / OpenRouter / AI Top News（2026-12-19 至 12-20）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">8</div><h3>Anthropic 宣布下一代 Opus 起在公开模型端拦截 LLM 预训练研究请求，内部研究模型不受限：前沿实验室首次给公开模型设「能力天花板」</h3></div>
+  <div class="tags"><span class="tag t-amber">安全治理</span><span class="tag t-blue">模型迭代</span><span class="tag t-violet">竞争格局</span></div>
+  <ul class="facts">
+    <li>Anthropic 当地时间 12-18 公布（12-19 至 12-20 全球媒体广泛报道）：从<strong>下一代 Opus 模型</strong>开始，Claude 将可见地拒绝与 LLM 预训练相关的研究请求，覆盖<strong>预训练数据、分词器、模型架构、优化器与 Scaling</strong>五类，且适用于<strong>所有模型规模</strong>；被拦截请求会自动回退到较早的 Claude 模型，API 开发者为可选回退。</li>
+    <li>公司负责任扩展官（RSO）Sam McCandlish 称，自 Claude Fable 5.2 以来已对公开模型的训练方式做定向调整，以限制新模型在预训练方法、架构与 GPU Kernel 上相对 <strong>Claude Opus 5.5</strong> 的跃升幅度；目标是对冲「算力倍增器（compute multipliers）」快速扩散带来的递归自我改进风险。</li>
+    <li>内外有别：McCandlish 明确写道「我们的内部研究模型没有这些限制」；他同时承认 6 月的一项防护曾悄悄在未告知用户的情况下弱化回答，后改为可见回退机制。</li>
+    <li>开发者反弹：多位开发者公开批评「对外设墙、对内全开」的双标，有开发者宣布转向 OpenAI GPT-6.3 Astra；亦有观点认为竞争对手与开源生态会把「无限制的 ML 研究支持」当作差异化卖点。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>这是前沿实验室第一次以产品规则形式为公开模型划定「研究能力上限」，把 AI 安全从「使用后监管」前移到「任务级拒绝」：大模型开始区分「谁在用、用来做什么」并按用户身份分层供给能力。短期影响：①前沿模型在 ML 研究/训练相关查询上的可用性下降，学术与初创团队被迫转向开源权重、自托管或其它厂商；②「能力不对称」成为竞争变量——若 OpenAI/Google 不跟进，Anthropic 在开发者市场可能失分，若跟进，则「公开模型 vs 内部模型」的双轨制会成为行业默认；③对开源生态（DeepSeek、Qwen、Prime Intellect 等）是结构性利好。观察点：下一代 Opus 实际拦截边界（是否波及泛化的数学/系统工程问题）、API 回退的可配置性、竞品是否公开表态；风险在于 MCCandlish 自述曾隐瞒弱化回答，治理透明度仍受质疑。</div>
+  <div class="src">来源：Anthropic Newsroom / 财联社 / Morning Tokens / IT之家（2026-12-19 至 12-20）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">9</div><h3>AWS Bedrock 上线智谱 GLM 5.4：Z.ai 首个循环 Transformer 旗舰、新增图像与视频输入，以「零运营方访问」数据边界交付</h3></div>
+  <div class="tags"><span class="tag t-up">平台级开放</span><span class="tag t-violet">生态出海</span><span class="tag t-green">技术革新</span></div>
+  <ul class="facts">
+    <li>12-19 AWS Machine Learning Blog 宣布，智谱（Z.ai）旗舰模型 <strong>GLM 5.4</strong> 正式上线 <strong>Amazon Bedrock</strong>，提供托管按 Token 计费推理，控制台 Playground 可直接试用，Python 可通过 OpenAI 兼容的 Chat Completions / Responses API 及 Converse / Invoke API 调用。</li>
+    <li>模型特性：GLM 5.4 是 Z.ai 首个基于<strong>循环 Transformer（loop transformer）</strong>架构的旗舰——把同一组 <strong>28 层</strong>共享权重块执行两次，让第二遍在第一遍结果上精修而不增加参数量；支持图像与视频输入（上一代 GLM 5.3 不支持），主打编码与多步推理、以及「广义编码」（生成设计、游戏、视频等产物）。</li>
+    <li>部署与合规：Bedrock 上推理全程位于 AWS 数据边界内，采用<strong>零运营方访问（ZOA）</strong>数据安全模型——Z.ai 无法访问客户提示词、补全与日志，数据不用于训练；提供 Global 跨区域推理配置文件，也可选美国地理配置文件把推理留在美国区域。</li>
+    <li>接入路径：AWS 提供 IAM 策略示例（调用 <code>global.zai.glm-5.4</code> 推理配置文件），支持 OpenCode v2 作为编码助手直接调用；官方未披露 Bedrock 上的具体定价、上下文长度与区域清单。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>①中国开源/开放权重旗舰进入海外主流企业云，第一次以「无运营方访问」的合规形态交付——解决的是海外受监管企业「想用中国模型但不愿让模型厂商接触数据」的核心痛点，是模型出海从「API 直销」转向「云内托管」的关键一步；②对 AWS 而言，Bedrock 正从「卖美国模型」变成多国模型超市，GLM 5.4 补上中低价位编码/多步推理档位，与 Anthropic、Meta、Mistral 形成价格梯度；③对智谱，通过 Bedrock 触达 AWS 企业客户与承诺用量，是比自建海外算力更轻的全球化路径。观察点：Bedrock 上 GLM 5.4 的实际定价与吞吐、是否进入更多海外云（Azure/GCP）、以及美国监管对中国模型的审查风险。</div>
+  <div class="src">来源：AWS Machine Learning Blog（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">10</div><h3>腾讯 WorkBuddy 接入阿里 Qwen4-Max：2.4 万亿参数、原生视觉、百万 Token 上下文，因算力紧张订阅用户优先调用</h3></div>
+  <div class="tags"><span class="tag t-blue">模型分发</span><span class="tag t-violet">多模型路由</span><span class="tag t-up">产品发布</span></div>
+  <ul class="facts">
+    <li>12-19 腾讯 WorkBuddy 宣布内置模型正式接入阿里最新一代千问大模型 <strong>Qwen4-Max</strong>：<strong>2.4 万亿参数</strong>、基于 Qwen4 全新架构、具备<strong>原生视觉</strong>能力、支持<strong>百万 Token 上下文窗口</strong>，主打专业工具运用、长程任务执行与成果交付（覆盖 3D 建模、游戏开发、工业制造及金融、法律、医疗等场景）。</li>
+    <li>上线策略：因资源紧张，<strong>当前仅订阅用户优先调用</strong>，未来随推理算力扩容逐步面向所有用户开放；官方未披露 Qwen4-Max 在 WorkBuddy 内的定价、基准分数与训练截止日期。</li>
+    <li>WorkBuddy 此前已内置 DeepSeek-V4.1-Flash、MiniMax-M4、GLM-5.4、GLM-5.3、Kimi-K3.1-Pro 等多家厂商模型，用户可在同一工作区内按延迟、推理深度与成本切换；接入 Qwen4-Max 后，内置模型覆盖阿里、DeepSeek、MiniMax、智谱、月之暗面五家。</li>
+    <li>同日（12-19）另有消息称月之暗面首款 Flash 级模型 Kimi K3.2 Flash 已进入测试、预计本月发布（未获官方确认，见延伸线索）。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>模型竞争正在向「分发层」延伸：一方面，阿里把最强旗舰（2.4T）交给腾讯的应用入口，说明头部模型厂愿意以「供给换场景」，也说明 WorkBuddy 这类桌面 Agent 的定位是<strong>模型无关的路由层</strong>——谁的性价比高就切谁，单一模型厂商很难锁定入口；另一方面，2.4 万亿参数模型「算力紧张、订阅优先」暴露推理供给仍是瓶颈，谁能把万亿级模型塞进国产算力高效服务（此前 GLM-5.3-Flash 用 10 万张国产卡承载公测），谁就能承接商业化洪峰。观察点：Qwen4-Max 在 WorkBuddy 的正式定价与限流规则、是否上线阿里自有 App 形成渠道冲突、以及开源 Flash 版本何时下放以缓解算力压力。</div>
+  <div class="src">来源：IT之家 / 腾讯 WorkBuddy / Pandaily（2026-12-19）</div>
+</div>
+
+<!-- ============ 下游 ============ -->
+<div class="section-head"><div class="bar"></div><h2>下游 · AI 应用落地 / 商业化 / 需求侧大单 / 监管环境</h2><span class="cnt">5 条</span></div>
+
+<div class="item">
+  <div class="hd"><div class="num">11</div><h3>美民主党把 AI 监管列为新一届国会「最高优先事项」：拟在履职前 6 个月推动护栏立法，并把限制数据中心扩张、降低电价一并打包</h3></div>
+  <div class="tags"><span class="tag t-amber">监管环境</span><span class="tag t-up">合规成本</span><span class="tag t-blue">数据中心</span></div>
+  <ul class="facts">
+    <li>据新华社 12-19 电，美国国会参议院民主党领袖查克·舒默 12-18 表示，为 AI 设置监管护栏将是民主党在新一届国会的「<strong>最高优先事项</strong>」，参议院各委员会负责人已开始研究立法方案，目标是在新国会明年 1 月履职后的<strong>前 6 个月内</strong>推动立法。</li>
+    <li>议程是一揽子三项：为 AI 设置有力监管护栏、<strong>限制数据中心扩张</strong>、<strong>降低电力成本</strong>；舒默称相关立法有望获两党支持，即使无共和党支持民主党也将推进。</li>
+    <li>《华尔街日报》12-19 报道：OpenAI 与 Anthropic 两家 CEO 多年来要求国会立法的呼吁正接近得到回应；即将出任众议院议长的 Hakeem Jeffries 发布民主党 AI 监管路线图，将执掌能源与商业委员会的 Frank Pallone 宣布将举行前沿 AI 公司 CEO 听证会（称「大型科技公司自我监管的日子已结束」），参议院情报委员会候任主席 Mark Warner 计划以 60 天密集听证与起草制定「真正的 AI 护栏」。</li>
+    <li>政策工具与分歧：正在讨论的提案包括 Elizabeth Warren 的「AI 数据中心税」（预计十年带来约 <strong>4,400 亿美元</strong>收入）与两党 SAFE AI Act；特朗普在佛罗里达 G20 峰会期间表示 AI「可能需要一些监管」，较一年前的「基本不干预」明显软化；但亦有议员与前官员质疑 Anthropic 推动监管的动机是构筑进入壁垒，且国会在加密监管、在线儿童安全立法上屡屡受挫，实质法案能否过关仍存疑问。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>美国 AI 政策重心正从「促增长、不干预」转向「安全护栏 + 能源账单」：把「限制数据中心扩张 + 降低电价」与 AI 监管绑定，说明民众对数据中心推高电价的反弹已进入联邦立法议程，这对超大规模云厂商的选址、电力采购与资本开支节奏构成新的政策变量（与第 1 条亚马逊核电投资形成对冲：一边抢电源，一边面临「数据中心税」）。对模型厂商，监管敲门既是风险也是护城河——头部厂商主动拥抱许可与评估，可把合规成本转嫁为中小玩家的进入壁垒。观察点：前 6 个月是否出实质法案文本、数据中心税是否纳入预算、以及「州级立法 vs 联邦统一」的博弈（此前已有四州起诉 AI 实验室）。风险：6 个月立法窗口时间极紧，分裂国会下通过概率仍低，「表态」与「立法」之间落差大。</div>
+  <div class="src">来源：新华社 / 财联社 / 华尔街日报（经网易财经）（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">12</div><h3>世界人工智能合作组织（WAICO）在上海正式投入实体化运行：通过议事规则与秘书处条例，中方提出支持成员国训练主权大模型等六项举措</h3></div>
+  <div class="tags"><span class="tag t-blue">全球治理</span><span class="tag t-violet">生态开放</span><span class="tag t-amber">规则竞争</span></div>
+  <ul class="facts">
+    <li>12-19 世界人工智能合作组织（WAICO）理事会全体会议在上海举行，中共中央政治局委员、外交部长王毅出席并宣布组织<strong>正式投入实体化运行</strong>；会议审议通过理事会议事规则、秘书处工作条例与财务条例，任命首任秘书长，并讨论 <strong>2027 年优先工作</strong>。</li>
+    <li>该组织 2025 年 7 月由中方提议、2026 年 7 月 16 日在上海签署创立协定，总部设上海，是 AI 领域<strong>首个政府间国际组织</strong>；创始成员国及国际组织代表 300 多人出席，强调与联合国框架相辅相成、面向全球南方开展能力建设。</li>
+    <li>中方发布六项支持举措：协助成员国开展 AI 发展战略与政策法规经验交流；<strong>支持成员国部署、训练主权大模型</strong>，建设高质量语料库，共建开源生态；为成员国 AI 发展提供融资和援助；优先提供专题研修培训名额；推动气象智能预警方案「<strong>妈祖</strong>」优先在成员国落地；帮助成员国应对 AI 安全风险。</li>
+    <li>同日另据财联社，美国国会参议院民主党领袖舒默表态将推动 AI 监管立法，显示主要经济体在「全球南方 + 开源生态」与「安全护栏 + 数据中心约束」两条治理路径上并行推进。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>AI 治理竞争从「发宣言」进入「建机构」阶段：先立议事规则、秘书处与财务条例，再谈项目，意味着 WAICO 具备常设预算与执行机构，将成为一个可持续分配训练资源、语料、标准与融资的渠道。对中国 AI 产业链，最直接的机会是「主权大模型 + 开源生态 + 国产算力」的打包出海——成员国若要训练主权模型，需要基座模型（Qwen/DeepSeek/GLM 等开源权重）、国产算力集群与语料工程建设，WAICO 相当于提供了一个不依赖欧美渠道的政府间供需对接平台；「妈祖」气象预警作为首个落地的公共产品方案，是 AI 应用出海的样板。观察点：首任秘书长人选与 2027 工作计划全文、秘书处预算规模、是否形成成员国间的算力/语料互认与数据跨境规则；风险是资金来源与项目执行能力仍待验证。</div>
+  <div class="src">来源：新华社 / 财联社 / 外交部（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">13</div><h3>北京人形机器人创新中心发布「共生计划」：5 年投入 30 亿元生态资源，首年 2 亿元投放 1,000 台本体、10 万小时 GPU 算力，同步发布 Pelican-Unify 2.0 等三项技术与量产级天轶 3.0</h3></div>
+  <div class="tags"><span class="tag t-green">具身智能</span><span class="tag t-up">生态补贴</span><span class="tag t-blue">开源底座</span></div>
+  <ul class="facts">
+    <li>12-19 2026 北京人形全球生态伙伴大会（北京亦庄）：北京人形机器人创新中心推出「<strong>共生计划</strong>」，宣布未来 5 年投入 <strong>30 亿元</strong>生态资源，覆盖产业、学术、开发者、标准四大圈层。</li>
+    <li>首年（2027 年正式落地）细则：投入 <strong>2 亿元</strong>向全球高校提供 <strong>1,000 台</strong>机器人本体；设立 <strong>1 亿元</strong>激励打造 10 个标杆项目；1,000 万元激励发布 10 项产业场景命题；提供 <strong>10 万小时 GPU 算力</strong>；建设 20 门课程赋能 10 万开发者；设立 1,000 万元发布 10 大学术挑战。</li>
+    <li>同步发布三项技术：新一代统一具身世界模型 <strong>Pelican-Unify 2.0</strong>（基于 <strong>50 万小时</strong>多源训练数据，验证具身领域规模定律）、原生物理感知多模态视觉语言模型 <strong>Pelican-VL 3.0</strong>（引入模型自主进化，虚拟环境泛化任务成功率由 <strong>41.7% 提升至 83.3%</strong>）与全身通用智能体系 <strong>TG-WGI</strong>。</li>
+    <li>产品：推出量产级通用轮式人形机器人<strong>天轶 3.0</strong>，配套开物工具链与自主标定方案降低部署门槛；<strong>天工 Omni</strong> 预计 2027 年一季度发售。CTO 唐剑判断大小脑分层（VLM+VLA）与世界模型（WFM/WAM）两条路线将长期并存，2027 年具身智能有望迎来「ChatGPT 时刻」。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>具身智能的竞争开始从「本体参数军备」转入「生态与标准」：北京人形作为国地共建创新中心，用 30 亿元级别的补贴把高校、开发者、场景方绑到自己的模型与本体生态上——本质是用公共资金买「数据回流 + 人才储备 + 标准话语权」，这与 Android 早期补贴开发者、CUDA 绑定研究者的逻辑一致。对行业，<strong>Pelican-VL 3.0 泛化成功率翻倍（41.7%→83.3%）</strong>若能在真机复现，将直接缓解「演示惊艳、部署拉胯」的痛点；10 万小时 GPU 算力补贴则把训练成本从初创团队的障碍变为公共品。观察点：1000 台本体是否真正进入高校实验室并产出数据集、天工 Omni 2027Q1 发售与量产良率、「类脑与智算」标准能否成为国标并向外输出；风险是生态补贴的ROI与项目考核机制未公开，需警惕「发本体、缺维护」的旧模式。</div>
+  <div class="src">来源：北京人形机器人创新中心 / 东方财富 / 北京青年报 / 广州日报（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">14</div><h3>银河通用完成超 3 亿美元融资刷新国内具身智能单轮纪录：中国移动链长基金领投，知情人士称估值超 200 亿元，同日成为 2026 央视春晚指定具身大模型机器人</h3></div>
+  <div class="tags"><span class="tag t-up">融资</span><span class="tag t-green">具身智能</span><span class="tag t-blue">产业资本</span></div>
+  <ul class="facts">
+    <li>12-19 北京银河通用机器人股份有限公司官宣近日完成新一轮<strong>超 3 亿美元</strong>融资，<strong>中国移动链长基金领投</strong>，中金资本、中科院基金、苏创投、央视融媒体基金、天奇股份等联合注资，并获新加坡、中东国际机构及老股东加注。</li>
+    <li>据接近公司人士口径：公司累计融资约 <strong>8 亿美元</strong>（折合人民币超 <strong>50 亿元</strong>），估值达约 <strong>30 亿美元</strong>（折合人民币超 <strong>200 亿元</strong>），为目前国内人形机器人行业最高估值；该轮具体估值与累计数额<strong>未经公司正式披露</strong>，属知情人士口径。</li>
+    <li>资金拟主要投向核心技术投入、产品规模化落地与全球合作拓展；公司 2023 年 5 月成立，聚焦具身多模态大模型通用机器人研发制造，注册地北京海淀，对外投资 19 家企业、拥有专利 178 条（天眼查口径）。</li>
+    <li>同日中央广播电视总台宣布银河通用成为 <strong>2026 年春晚指定具身大模型机器人</strong>；此前一周国内具身智能融资密集：北京人形发布 30 亿元生态计划、云深处 DR02 Pro 公开越障强化学习训练代码（见延伸线索）。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>本轮融资的结构比金额更有信息量：领投方是<strong>中国移动链长基金</strong>（运营商产业资本），跟投方含央视融媒体基金、中科院基金与地方国资——具身智能的估值锚正从 VC 转向「运营商 + 央媒 + 国资」的产业资本组合。运营商的算力、网络与渠道（5G-A、云、家庭/商用场景）可为机器人提供边缘算力与规模化分销；央视春晚的「国家级曝光位」则等于一次全民级市场教育，把人形机器人从展台推到大众消费认知。风险与观察点：30 亿美元估值对应收入体量尚未披露，国内具身智能商业化仍以 Industrial/零售试点为主；需跟踪本轮资金到位后的量产交付量、单台成本下降曲线，以及「运营商系」机器人的真实订单转化（运营商场景是愿意买单还是只做示范）。</div>
+  <div class="src">来源：IT桔子（腾讯新闻）/ 今日头条 / 中央广播电视总台（2026-12-19）</div>
+</div>
+
+<div class="item">
+  <div class="hd"><div class="num">15</div><h3>OpenAI Skydive 登陆 Windows 并首次向 Plus / Business Standard 限时开放：每周 60 分钟免费，桌面操控 Agent 从 100 美元档下探至 20 美元档</h3></div>
+  <div class="tags"><span class="tag t-up">产品发布</span><span class="tag t-blue">智能体</span><span class="tag t-violet">定价策略</span></div>
+  <ul class="facts">
+    <li>12-19 OpenAI 宣布，ChatGPT 桌面端的 AI 电脑操控功能 <strong>Skydive</strong> 在 macOS 之外正式支持 <strong>Windows 10 / Windows 11</strong>；用户以语音或文字下达指令后，它可实时查看屏幕并代替用户移动光标、点击、输入与跨应用操作，官方称较此前 Computer Use 功能提速 <strong>10 倍以上</strong>（部分实测称最高 26 倍）。</li>
+    <li>此前 Skydive 仅面向 ChatGPT Pro（<strong>100 美元/月</strong>起）与 Business Premium 用户（12-14 日在 macOS 首发）；此次推出限时假期体验：<strong>Plus（20 美元/月）与 Business Standard</strong> 用户每周可免费使用 <strong>60 分钟</strong>（默认运行速度），额度独立于 Codex，<strong>自首次使用之日起每 7 天重置一次</strong>。</li>
+    <li>活动截止：台湾时间 <strong>2027 年 1 月 3 日凌晨 2 点</strong>（约北京时间 1 月 3 日 2 点）；到期后未升级用户即使尚有剩余分钟数也无法继续使用，需升级 Pro 方可延续。活动区域<strong>暂不覆盖欧洲经济区、英国及瑞士</strong>。</li>
+    <li>使用与隐私：需在 ChatGPT 桌面端授予麦克风与屏幕录制权限；OpenAI 声明不存储屏幕截图、视频与麦克风音频；用户移动鼠标或 AI 遇发送消息、删除文件等敏感操作时会暂停等待确认。</li>
+  </ul>
+  <div class="impact"><b>行业含义：</b>桌面操控 Agent 的竞争从「谁能做」进入「谁能让用户形成习惯」：OpenAI 用 60 分钟/周的免费额度把 Plus 用户从「听说」推向「试用」，且额度与 Codex 分离，降低尝试门槛又不侵蚀编程额度——这是典型的「让用户在廉价套餐里先发现价值、再升级到 100 美元 Pro」的定价漏斗；Windows 覆盖补齐后，企业 IT 部门之前「Mac-only 用不了」的采购阻力被消除。对竞品：Google Gemini 的电脑操作（Mac 端免费）、开源替代方案 Freefall、以及国内 WorkBuddy 等桌面 Agent 将在同一战场比拼速度、可靠性与权限治理。观察点：免费期结束后的转化率与 Plus 留存、Windows 端安全事件（误删、误发）、以及每月 60 分钟是否足以跑通一个完整工作流。风险：AI 代操电脑涉及账号与金融安全，跨应用操作仍可能出现误触与越权，企业大规模部署需等权限沙箱成熟。</div>
+  <div class="src">来源：OpenAI / The Verge / IT之家 / 自由电子报（2026-12-19）</div>
+</div>
+
+<!-- ============ 延伸线索 ============ -->
+<div class="section-head"><div class="bar"></div><h2>延伸线索（不计入主榜，供次日跟踪）</h2></div>
+<div class="extra">
+  <ul>
+    <li><b>线索一（未官宣）：Kimi K3.2 Flash 进入测试。</b>12-19 X 平台博主 @lyraxana 称月之暗面首款 Flash 级模型 Kimi K3.2 Flash 已部署并由早期测试者试用，保留 <strong>1M 完整上下文</strong>，具备视觉、视频处理与推理能力；该博主此前称 K3.2 内部已完成最后关键节点、预计本月发布，晚点 LatePost 亦报道月之暗面将推首款可用国产芯片推理的 Flash 模型。未经官方确认，仅作线索。</li>
+    <li><b>线索二（未官宣）：OpenAI IPO 时间表。</b>The Information 12-16 报道部分高管讨论最早 <strong>2027 年 2 月下旬</strong>公开申报文件、并可能在春季完成上市；科创板日报 12-19 称「据悉 OpenAI 着眼 2027 年初 IPO」。背景：OpenAI 预计 2026 年营收约 350 亿美元、今明两年现金消耗约 450 亿/400 亿美元，正推进约 1.25 万亿美元估值、目标 200 亿美元融资（11 月已筹约 110 亿美元）。公司未置评。</li>
+    <li><b>线索三（12-17，窗口前）：Anthropic 开源 Rattle。</b>类 Rust 依赖类型系统语言，Apache 2.0，配套 AnTT 定理证明助手与可启动 4 核 Linux 的 x86-64 形式化模型，GitHub 约 <strong>1.1 万星</strong>；目标 Debug 构建比 Rust 快 <strong>10 倍</strong>、增量编译 &lt;100ms，已用 AnTT 重检 23 万余条 Lean Mathlib 定理。官方标注为未审计、非生产可用的研究预览。</li>
+    <li><b>线索四（12-19）：众擎 T800 量产版完成全球首例三周空翻（1080°）。</b>机身 1.73 米、75—80 公斤，售价 18 万元起，协同峰值扭矩 450N·m、瞬时关节峰值功率 14,000W；量产机型完成极限动作是本体可靠性的外部验证。</li>
+    <li><b>线索五（卖方视角）：算力资本结构的两种定价。</b>摩根大通 12-19 研报将 2026—2028 年 CoWoS 消费量预测下调 <strong>4%/5%/6%</strong>（称 Rubin 与 Trainium 3 爬坡偏慢），维持台积电增持与 3,300 新台币目标价；伯恩斯坦同日测算英伟达在 1GW 算力下，5 年出租情景折现自由现金流约 <strong>521.2 亿美元</strong> vs 直接销售利润约 <strong>240.7 亿美元</strong>——「卖卡 vs 收租」的资本结构选择将决定未来三年收入确认节奏与现金流形态。</li>
+  </ul>
+</div>
+
+<footer>
+  <h4>信源清单与校验说明</h4>
+  <ol>
+    <li><b>上游</b>：智通财经 / 腾讯新闻（BlockBeats）/ 财联社（亚马逊-Vistra 核电，2026-12-19）；CNBC / 腾讯新闻（BlockBeats）（英伟达 Neocloud 合规，2026-12-19）；智微智能审核问询函回复（修订稿）/ 网易财经（智微智能智算中心，2026-12-19）；Wccftech / 环球网（三星 zHBM，2026-12-19）；德科立公告 / 科创板日报（可转债募资，2026-12-19）；CEO Today / 韩国进出口银行（DeepX，2026-12-19）。</li>
+    <li><b>中游</b>：Prime Intellect 官方博客 / Hugging Face / OpenRouter / AI Top News（INTELLECT-4，2026-12-19 至 12-20）；Anthropic Newsroom / 财联社 / Morning Tokens / IT之家（Anthropic 研究限制，2026-12-19 至 12-20）；AWS Machine Learning Blog（GLM 5.4 on Bedrock，2026-12-19）；IT之家 / 腾讯 WorkBuddy / Pandaily（WorkBuddy 接入 Qwen4-Max，2026-12-19）。</li>
+    <li><b>下游</b>：新华社 / 财联社 / 华尔街日报（经网易财经）（美民主党 AI 监管议程，2026-12-19）；新华社 / 财联社 / 外交部（WAICO 理事会全会，2026-12-19）；北京人形机器人创新中心 / 东方财富 / 北京青年报 / 广州日报（共生计划与技术发布，2026-12-19）；IT桔子（腾讯新闻）/ 今日头条 / 中央广播电视总台（银河通用融资与春晚合作，2026-12-19）；OpenAI / The Verge / IT之家 / 自由电子报（Skydive 登陆 Windows，2026-12-19）。</li>
+    <li>已剔除范围：自媒体爆料、小道传闻、纯营销软文、无原始信源的二次转载内容；未经官方确认的 Kimi K3.2 Flash 与 OpenAI IPO 进度仅列入「延伸线索」，不进入主榜。</li>
+  </ol>
+  <div class="disc">
+    <b>免责与不确定性提示：</b>本报告为公开信息汇编，仅供研究参考，不构成任何投资建议。报告覆盖 2026-12-19 08:50 至 2026-12-20 08:50（北京时间）公开信息。<br>
+    ① 银河通用「估值超 200 亿元 / 累计融资约 8 亿美元」为接近公司人士口径，公司未正式披露；「2026 央视春晚指定具身大模型机器人」为总台官宣口径。<br>
+    ② 亚马逊-Vistra 核电项目仍处文件与计划阶段：960MW 为 12 座 SMR 的规划容量而非现成电量，投资金额、正式 PPA 条款、许可节点与商运日期均未披露，相关企业拒绝置评。<br>
+    ③ 三星 zHBM 处于概念与研发阶段，8 倍 HBM4E 性能为目标值而非实测，量产时点（预计 2029 年后）未定；英伟达 Neocloud 合规新规的执行细则与是否影响交付仍待官方披露。<br>
+    ④ Kimi K3.2 Flash 发布时点、OpenAI IPO 时间表均未经官方确认；Anthropic 对公开模型研究限制的最终拦截边界以官方页面与产品实测为准。
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
